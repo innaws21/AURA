@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aura – lifestyle femme et homme</title>
+<meta name="claude:search" content="Aura est une application lifestyle mobile avec un mode Elle et un mode Lui. On y coche sa routine du jour, on choisit une séance de sport, on trouve des conseils de style et on suit son humeur et son hydratation. Les couleurs changent selon le mode. Proche d’une appli de suivi d’habitudes et de bien-être.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{--h:330;--bg:hsl(var(--h) 40% 95%);--card:hsl(var(--h) 40% 99%);--ink:hsl(var(--h) 50% 14%);--mute:hsl(var(--h) 18% 40%);--acc:hsl(var(--h) 65% 38%);--onacc:#fff;--soft:hsl(var(--h) 45% 87%);--line:hsl(var(--h) 30% 85%);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-mode="h"]{--h:190}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:hsl(var(--h) 25% 10%);--card:hsl(var(--h) 22% 14%);--ink:hsl(var(--h) 30% 92%);--mute:hsl(var(--h) 14% 65%);--acc:hsl(var(--h) 70% 68%);--onacc:hsl(var(--h) 40% 10%);--soft:hsl(var(--h) 22% 20%);--line:hsl(var(--h) 18% 22%)}}
+:root[data-theme="dark"]{--bg:hsl(var(--h) 25% 10%);--card:hsl(var(--h) 22% 14%);--ink:hsl(var(--h) 30% 92%);--mute:hsl(var(--h) 14% 65%);--acc:hsl(var(--h) 70% 68%);--onacc:hsl(var(--h) 40% 10%);--soft:hsl(var(--h) 22% 20%);--line:hsl(var(--h) 18% 22%)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,sans-serif;transition:background .3s}
+h1,h2,h3,.brand{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;margin:0}
+.app{max-width:480px;margin:0 auto;padding:16px 16px 96px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.brand{font-size:24px;font-weight:700;color:var(--acc)}
+.seg{display:flex;background:var(--soft);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;color:var(--ink);font:600 14px Figtree,sans-serif;padding:8px 18px;border-radius:99px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--acc);color:var(--onacc)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{display:flex;align-items:center;gap:20px;margin-bottom:24px}
+.hero h1{font-size:30px;line-height:1.1;font-weight:700}
+.hero p{margin:6px 0 0;color:var(--mute)}
+.ring{flex:none;position:relative;width:112px;height:112px}
+.ring svg{width:112px;height:112px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring .bg{stroke:var(--soft)}
+.ring .fg{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:276.46;transition:stroke-dashoffset .5s}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 22px "Bricolage Grotesque",sans-serif}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.card h2{font-size:18px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
+.row:first-of-type{border-top:0}
+.box{flex:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--acc);display:grid;place-items:center;color:var(--onacc);font-size:14px}
+.row[aria-pressed="true"] .box{background:var(--acc)}
+.row[aria-pressed="true"] span:last-child{color:var(--mute);text-decoration:line-through}
+.sess{padding:12px 0;border-top:1px solid var(--line)}
+.sess:first-of-type{border-top:0}
+.sess h3{font-size:17px;display:flex;justify-content:space-between}
+.sess h3 em{font:600 14px Figtree,sans-serif;color:var(--acc)}
+.sess p{margin:2px 0 0;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--soft);border-radius:99px;padding:7px 14px;font-weight:600;font-size:14px}
+.moods{display:flex;justify-content:space-between}
+.moods button{font-size:28px;background:var(--soft);border:2px solid transparent;border-radius:16px;width:54px;height:54px;cursor:pointer}
+.moods button[aria-pressed="true"]{border-color:var(--acc)}
+.water{display:flex;align-items:center;justify-content:space-between}
+.water strong{font:700 34px "Bricolage Grotesque",sans-serif}
+.water div{display:flex;gap:10px}
+.btn{border:0;background:var(--acc);color:var(--onacc);font:600 16px Figtree,sans-serif;padding:12px 20px;border-radius:14px;cursor:pointer}
+.btn.alt{background:var(--soft);color:var(--ink);width:48px;padding:12px 0;font-size:20px}
+.pro{background:var(--acc);color:var(--onacc);border:0}
+.pro h2{font-size:22px}
+.pro p{margin:0 0 12px}
+.pro .btn{background:var(--onacc);color:var(--acc)}
+.pro ul{margin:0 0 14px;padding-left:20px}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:6px 8px env(safe-area-inset-bottom,0px)}
+.tabs div{display:flex;width:100%;max-width:480px}
+.tabs button{flex:1;border:0;background:none;color:var(--mute);font:600 12px Figtree,sans-serif;padding:8px 0;cursor:pointer;display:grid;gap:2px;justify-items:center}
+.tabs button span{font-size:22px}
+.tabs button[aria-current="page"]{color:var(--acc)}
+.quote{background:var(--soft);border:0}
+.quote p{font:500 20px/1.35 "Bricolage Grotesque",Figtree,sans-serif;margin:0 0 10px}
+.more{border:0;background:none;color:var(--acc);font:600 14px Figtree,sans-serif;padding:0;cursor:pointer}
+label{display:block;font-weight:600;font-size:14px}
+.in{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin:4px 0 12px}
+.note{color:var(--mute);font-size:13px;margin:0 0 12px}
+.sign{display:flex;align-items:center;gap:16px}
+.sym{font-size:44px;line-height:1;color:var(--acc)}
+.sign h2{margin:0}
+.sign p{margin:0;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">Aura</div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button data-m="f" aria-pressed="true">Elle</button>
+      <button data-m="h" aria-pressed="false">Lui</button>
+    </div>
+  </header>
+  <main id="main"></main>
+</div>
+<nav class="tabs" aria-label="Navigation"><div id="tabs"></div></nav>
+<script>
+var D={
+f:{hello:"Bonjour, belle journée en vue",habits:["Routine peau matin et soir","Verre d’eau citronnée au réveil","20 minutes de mouvement","10 minutes de lecture","Coucher avant 23 h"],
+sport:[{t:"Pilates doux",d:"25 min",x:"Gainage, mobilité et respiration."},{t:"Jambes et fessiers",d:"35 min",x:"Squats, fentes, hip thrust."},{t:"Marche rapide",d:"40 min",x:"Rythme soutenu, intervalles de 2 minutes."}],
+tip:"Une pièce structurée, comme un blazer, rend une tenue simple plus nette.",caps:["Blazer neutre","Jean droit brut","Chemise blanche","Robe midi unie","Baskets blanches","Trench beige"]},
+h:{hello:"Salut, on lance la journée",habits:["Rasage et hydratant","Verre d’eau au réveil","20 minutes de mouvement","10 minutes de lecture","Coucher avant 23 h"],
+sport:[{t:"Haut du corps",d:"40 min",x:"Pompes, tractions, rowing."},{t:"Jambes et dos",d:"45 min",x:"Squats, soulevé de terre, gainage."},{t:"Course fractionnée",d:"30 min",x:"8 fois : 1 minute rapide, 1 minute lente."}],
+tip:"Un pantalon bien ajusté compte plus que le prix de la veste.",caps:["Veste bleu marine","Jean brut","Chemise Oxford","Pull en maille fine","Sneakers cuir blanches","Manteau long gris"]}};
+var TABS=[["today","🏠","Aujourd’hui"],["sport","💪","Sport"],["style","👔","Style"],["well","🌿","Bien-être"],["astro","✨","Astro"]];
+var S={m:"f",tab:"today",done:{f:[],h:[]},water:{f:0,h:0},mood:{f:null,h:null},pro:false,bd:"",name:"",q:0};
+try{var r=localStorage.getItem("aura");if(r){var o=JSON.parse(r);if(o&&o.done){S=Object.assign(S,o);S.pro=false}}}catch(e){}
+function save(){try{localStorage.setItem("aura",JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function today(){var d=D[S.m],n=d.habits.length,k=S.done[S.m].length,p=k/n,off=276.46*(1-p);
+var h='<div class="hero"><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" cx="50" cy="50" r="44" style="stroke-dashoffset:'+off+'"/></svg><b>'+k+'/'+n+'</b></div><div><h1>'+d.hello+'</h1><p>'+(k==n?"Journée complète, bravo.":"Coche ta routine du jour.")+'</p></div></div>';
+h+=quote();h+='<div class="card"><h2>Ma routine</h2>';
+d.habits.forEach(function(t,i){var on=S.done[S.m].indexOf(i)>-1;h+='<button class="row" data-h="'+i+'" aria-pressed="'+on+'"><span class="box">'+(on?"✓":"")+'</span><span>'+t+'</span></button>'});
+h+='</div><div class="card pro"><h2>Aura+</h2><p>4,99 € par mois, sans engagement.</p><ul><li>Programmes complets sur 12 semaines</li><li>Suivi détaillé et statistiques</li><li>Rappels personnalisés</li></ul>';
+h+=S.pro?'<p>Bientôt disponible : l’abonnement sera relié à Stripe ou RevenueCat.</p>':'<button class="btn" data-pro="1">Essayer 7 jours gratuits</button>';
+return h+'</div>'}
+function sport(){var h='<div class="card"><h2>Séances de la semaine</h2>';D[S.m].sport.forEach(function(s){h+='<div class="sess"><h3>'+s.t+'<em>'+s.d+'</em></h3><p>'+s.x+'</p></div>'});return h+'</div>'}
+function style(){var d=D[S.m],h='<div class="card"><h2>Conseil du jour</h2><p style="margin:0">'+d.tip+'</p></div><div class="card"><h2>Garde-robe capsule</h2><div class="chips">';
+d.caps.forEach(function(c){h+='<span>'+c+'</span>'});return h+'</div></div>'}
+function well(){var w=S.water[S.m],mo=["😞","😕","😐","🙂","😄"],h='<div class="card"><h2>Mon humeur</h2><div class="moods">';
+mo.forEach(function(e,i){h+='<button data-mood="'+i+'" aria-label="Humeur '+(i+1)+' sur 5" aria-pressed="'+(S.mood[S.m]===i)+'">'+e+'</button>'});
+h+='</div></div><div class="card"><h2>Hydratation</h2><div class="water"><strong>'+w+' / 8 verres</strong><div><button class="btn alt" data-w="-1" aria-label="Retirer un verre">−</button><button class="btn alt" data-w="1" aria-label="Ajouter un verre">+</button></div></div></div>';
+return h+'<div class="card"><h2>Respiration 4-4-6</h2><p style="margin:0">Inspire 4 secondes, retiens 4 secondes, expire 6 secondes. Répète 5 fois.</p></div>'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function dayN(){var n=new Date();return Math.floor((n-new Date(n.getFullYear(),0,0))/864e5)}
+var Q=["Un petit pas fait chaque jour vaut mieux qu’un grand projet remis à demain.","Tu n’as pas besoin que tout soit parfait pour commencer.","Ta routine d’aujourd’hui construit la personne que tu seras demain.","Prendre soin de toi n’est pas un luxe, c’est un point de départ.","La régularité bat l’intensité.","Respire, avance, recommence si besoin.","Ce que tu répètes chaque jour finit par te définir.","Fais-le pour toi, à ton rythme.","Chaque séance terminée est une promesse tenue envers toi-même.","Même un jour compliqué compte, s’il te garde en mouvement."];
+function quote(){var i=(dayN()+S.q)%Q.length;return '<div class="card quote"><p>« '+Q[i]+' »</p><button class="more" data-q="1">Autre phrase</button></div>'}
+var SG={"Capricorne":["♑","terre","Persévérant et organisé"],"Verseau":["♒","air","Original et indépendant"],"Poissons":["♓","eau","Sensible et intuitif"],"Bélier":["♈","feu","Énergique et audacieux"],"Taureau":["♉","terre","Constant et sensuel"],"Gémeaux":["♊","air","Curieux et vif"],"Cancer":["♋","eau","Protecteur et attentif"],"Lion":["♌","feu","Chaleureux et confiant"],"Vierge":["♍","terre","Précis et dévoué"],"Balance":["♎","air","Harmonieux et diplomate"],"Scorpion":["♏","eau","Intense et déterminé"],"Sagittaire":["♐","feu","Libre et optimiste"]};
+var AD={feu:["Ton énergie est haute : profites-en pour une séance plus intense.","Lance ce projet que tu repousses, l’élan est là.","Garde un moment pour souffler, même le feu a besoin d’air.","Montre ce que tu fais : ta confiance inspire les autres."],terre:["Reste sur ta routine, la constance paie aujourd’hui.","Prépare ta semaine, ça te rendra plus serein.","Une marche en extérieur te ramènera au calme.","Accorde-toi un plaisir simple, sans culpabiliser."],air:["Parle à quelqu’un qui t’inspire, une idée peut naître.","Change un détail de ta routine pour garder l’envie.","Note tes idées avant qu’elles ne s’envolent.","Déconnecte une heure des écrans pour y voir plus clair."],eau:["Écoute ton ressenti avant de te fixer un objectif.","Quelques étirements ou un moment de calme te feront du bien.","Entoure-toi de personnes bienveillantes aujourd’hui.","Dis ce que tu ressens, cela allège."]};
+function signOf(b){var m=+b.slice(5,7),d=+b.slice(8,10);if(!m||!d)return"";var v=m*100+d,L=[[120,"Verseau"],[219,"Poissons"],[321,"Bélier"],[420,"Taureau"],[521,"Gémeaux"],[621,"Cancer"],[723,"Lion"],[823,"Vierge"],[923,"Balance"],[1023,"Scorpion"],[1122,"Sagittaire"],[1222,"Capricorne"]],r="Capricorne";L.forEach(function(x){if(v>=x[0])r=x[1]});return r}
+function astro(){var h='<div class="card"><h2>Mon signe</h2><label for="nm">Prénom (facultatif)</label><input class="in" id="nm" maxlength="30" autocomplete="given-name" value="'+esc(S.name)+'"><label for="bd">Date de naissance</label><input class="in" id="bd" type="date" value="'+esc(S.bd)+'"><p class="note">Ces informations restent sur ton appareil.</p></div>';
+if(!S.bd)return h+'<div class="card"><p style="margin:0">Entre ta date de naissance pour découvrir ton signe et recevoir un conseil du jour.</p></div>';
+var s=signOf(S.bd);if(!s)return h;var g=SG[s],a=AD[g[1]][(dayN()+s.charCodeAt(0))%4];
+return h+'<div class="card sign"><div class="sym">'+g[0]+'</div><div><h2>'+s+'</h2><p>'+g[2]+', élément '+g[1]+'</p></div></div><div class="card"><h2>'+(S.name?esc(S.name)+', ton conseil du jour':'Ton conseil du jour')+'</h2><p style="margin:0">'+a+'</p></div><p class="note">Pour le plaisir : l’astrologie n’a pas de valeur scientifique.</p>'}
+function render(){document.documentElement.setAttribute("data-mode",S.m);
+document.querySelectorAll(".seg button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.m===S.m)});
+$("main").innerHTML={today:today,sport:sport,style:style,well:well,astro:astro}[S.tab]();
+var t="";TABS.forEach(function(x){t+='<button data-t="'+x[0]+'"'+(x[0]===S.tab?' aria-current="page"':'')+'><span>'+x[1]+'</span>'+x[2]+'</button>'});$("tabs").innerHTML=t}
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var d=b.dataset;
+if(d.m){S.m=d.m}else if(d.t){S.tab=d.t}
+else if(d.h!==undefined){var a=S.done[S.m],i=+d.h,j=a.indexOf(i);j>-1?a.splice(j,1):a.push(i)}
+else if(d.w){S.water[S.m]=Math.max(0,Math.min(12,S.water[S.m]+ +d.w))}
+else if(d.mood!==undefined){S.mood[S.m]=+d.mood}
+else if(d.q){S.q++}else if(d.pro){S.pro=true}else return;
+save();render()});
+document.addEventListener("change",function(e){var t=e.target;if(t.id==="bd"){S.bd=t.value;save();render()}else if(t.id==="nm"){S.name=t.value.trim().slice(0,30);save();render()}});
+render();
+</script>
+</body>
+</html>
